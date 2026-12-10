@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f6f3;
+  --color-ink: #13211d;
+  --color-muted: #5b6b65;
+  --color-line: #dde3de;
+  --color-brand: #0f766e;
+  --color-brand-dark: #0b5b55;
+  --color-brand-soft: #e0f2ee;
+  --color-danger: #b42318;
+}
+
+body { @apply bg-paper text-ink antialiased; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.card { @apply rounded-2xl border border-line bg-white; }
+.field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base placeholder:text-muted/60 aria-invalid:border-danger; }
+@utility btn { @apply inline-flex cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.97] disabled:cursor-wait disabled:opacity-60; }
+.btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+.btn-ghost { @apply btn border border-line bg-white hover:bg-brand-soft; }
+.skeleton { @apply animate-pulse rounded-lg bg-line; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
